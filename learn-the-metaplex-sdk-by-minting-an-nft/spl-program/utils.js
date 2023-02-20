@@ -1,9 +1,8 @@
-import { readFile } from 'fs/promises';
 import { PublicKey, Keypair } from '@solana/web3.js';
 import { pkg } from '../utils.js';
 
 const secretKey = (
-  await import('./wallet.json', {
+  await import('../wallet.json', {
     assert: { type: 'json' }
   })
 ).default;
