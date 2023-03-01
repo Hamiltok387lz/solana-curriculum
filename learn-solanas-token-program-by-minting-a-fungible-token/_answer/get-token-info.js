@@ -1,9 +1,9 @@
-import { getMint } from '@solana/spl-token';
 import { Connection } from '@solana/web3.js';
-import { mintPublicKey } from './utils.js';
+import { getMint } from '@solana/spl-token';
+import { mintAddress } from './utils.js';
 
-const connection = new Connection('http://localhost:8899', 'confirmed');
+const connection = new Connection('http://localhost:8899');
 
-const mint = await getMint(connection, mintPublicKey);
+const mint = await getMint(connection, mintAddress);
 
-console.log('Mint:', mint);
+console.log(mint);

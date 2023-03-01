@@ -1,6 +1,6 @@
-import { createMint } from '@solana/spl-token';
-import { payer } from './utils.js';
 import { Connection } from '@solana/web3.js';
+import { payer } from './utils.js';
+import { createMint } from '@solana/spl-token';
 
 const connection = new Connection('http://localhost:8899');
 
@@ -16,7 +16,3 @@ const mint = await createMint(
 );
 
 console.log('Token Unique Identifier:', mint.toBase58());
-
-// const mintInfo = await getMint(connection, mint);
-
-// console.log(mintInfo);
