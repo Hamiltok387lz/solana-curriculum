@@ -39,22 +39,19 @@ describe('tic-tac-toe', () => {
     await program.methods
       .setupGame(playerTwo.publicKey)
       .accounts({
-        game: gameKeypair.publicKey,
+        // game: gameKeypair.publicKey,
         playerOne: playerOne.publicKey
       })
-      .signers([playerOne, gameKeypair])
+      .signers([playerOne])
       .rpc();
 
-    let gameState = await program.account.game.fetch(gameKeypair.publicKey);
+    const gameData = await program.account.game.fetch(gameKeypair.publicKey);
 
-    expect(gameState.turn).to.equal(1);
-    expect(gameState.players).to.eql([
-      playerOne.publicKey,
-      playerTwo.publicKey
-    ]);
+    expect(gameData.turn).to.equal(1);
+    expect(gameData.players).to.eql([playerOne.publicKey, playerTwo.publicKey]);
 
-    expect(gameState.state).to.eql({ active: {} });
-    expect(gameState.board).to.eql([
+    expect(gameData.state).to.eql({ active: {} });
+    expect(gameData.board).to.eql([
       [null, null, null],
       [null, null, null],
       [null, null, null]
