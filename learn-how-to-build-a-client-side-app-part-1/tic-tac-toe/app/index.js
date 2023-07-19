@@ -2,15 +2,7 @@ import { Keypair, PublicKey } from '@solana/web3.js';
 import player_one_keypair from '../player-one.json';
 import player_two_keypair from '../player-two.json';
 import { displayError, removeLoader, showLoader } from './utils';
-import {
-  PROGRAM_ID,
-  connectWallet,
-  deriveGamePublicKey,
-  handlePlay,
-  joinGame,
-  startGame,
-  updateBoard
-} from './web3';
+import { PROGRAM_ID, deriveGamePublicKey } from './web3';
 
 const gameIdEl = document.getElementById('game-id');
 const startGameBtnEl = document.getElementById('start-game');
@@ -26,14 +18,15 @@ const keypairsEl = document.getElementById('keypairs');
 
 connectWalletBtnEl.addEventListener('click', ev => {
   ev.preventDefault();
+  displayError();
   showLoader();
   try {
-    // TODO: Camper
     const keypair = keypairEl.value;
     sessionStorage.setItem('keypair', keypair);
-    connectWallet();
+
+    // TODO: Connect to wallet
+
     connectWalletBtnEl.style.backgroundColor = 'green';
-    displayError();
   } catch (e) {
     displayError(e);
   } finally {
@@ -44,10 +37,10 @@ connectWalletBtnEl.addEventListener('click', ev => {
 tdEls.forEach(tdEl => {
   tdEl.addEventListener('click', async event => {
     event.preventDefault();
+    displayError();
     showLoader();
     try {
-      // TODO: Camper
-      await handlePlay(event.target.id);
+      // TODO: Play tile
     } catch (e) {
       displayError(e);
     } finally {
@@ -58,10 +51,10 @@ tdEls.forEach(tdEl => {
 
 startGameBtnEl.addEventListener('click', async event => {
   event.preventDefault();
+  displayError();
   showLoader();
   try {
-    // TODO: Camper
-    await startGame();
+    // TODO: Create a new game
   } catch (e) {
     displayError(e);
   } finally {
@@ -71,10 +64,10 @@ startGameBtnEl.addEventListener('click', async event => {
 
 joinGameBtnEl.addEventListener('click', async event => {
   event.preventDefault();
+  displayError();
   showLoader();
   try {
-    // TODO: Camper
-    await joinGame(e);
+    // TODO: Join an existing game
   } catch (e) {
     displayError(e);
   } finally {
@@ -88,11 +81,7 @@ document.addEventListener('DOMContentLoaded', async _event => {
   const interval = setInterval(async () => {
     showLoader();
     try {
-      // TODO: Camper
-      const gamePublicKey = sessionStorage.getItem('gamePublicKey');
-      if (program && gamePublicKey) {
-        await updateBoard();
-      }
+      // TODO: If the program exists, update the board every 3 seconds
     } catch (e) {
       console.debug(e);
     } finally {
@@ -137,7 +126,6 @@ function startWithPossibleValues() {
 }
 
 gameIdEl.addEventListener('change', e => {
-  // TODO: Camper
   const gamePublicKey = deriveGamePublicKey(
     new PublicKey(playerOnePublicKeyEl.value),
     e.target.value,
